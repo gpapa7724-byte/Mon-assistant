@@ -19,6 +19,56 @@ jobs:
         run: |
           mkdir -p app/src/main/java/com/babs/assistant app/src/main/assets
           cp index.html app/src/main/assets/index.html
+          sed -i "s/__BUILD__/${GITHUB_RUN_NUMBER}/g" app/src/main/assets/index.html
+          base64 -d > app/debug.keystore <<'EOF'
+          MIIKZgIBAzCCChAGCSqGSIb3DQEHAaCCCgEEggn9MIIJ+TCCBcAGCSqGSIb3DQEHAaCCBbEEggWt
+          MIIFqTCCBaUGCyqGSIb3DQEMCgECoIIFQDCCBTwwZgYJKoZIhvcNAQUNMFkwOAYJKoZIhvcNAQUM
+          MCsEFJMLvDDqtAQN3x3AhxF0yp06g1dvAgInEAIBIDAMBggqhkiG9w0CCQUAMB0GCWCGSAFlAwQB
+          KgQQDHZgfkTuUgtKcr8G/wI7rgSCBNAHIOAwfK2jaHJ4NEjn98UITAP2zdzuuvNjevuxtWVGbtKs
+          gjiMTd/XzNGqUvdekgPqAvO2pS/LEWcwkIeEq3Qayn2K0refGj9TKJ8mrlmq2VNYDZbo4GOTMN42
+          VaiQ8JTxZLURab22kguxUAH+l8xYtB0WUUkMlxoIvmqQZ9xOPXx6UILw1jTJe1rWtcb0GO8Ujeyf
+          OwyRSwTLOVH8/KwDV0TmXYNe7kZGVWuSgIWhT0Do6XFiOiCCM3QmhywWn7P2wIR13TMKDOGDBwmg
+          93cQxDpdKtWe387fgfPsORxUV6j7X1Ue9xdy4FvnWtxJGFltWsBp0jHjX4wmkvrPVx0KEAeYuMI0
+          +654tyX7F1+ZDkBvgTfdh9iAc4ckrSSCf91mOLZKvX6nY4wMX2N8Ob1HMe1k8ITdkV/jQmU5QPnM
+          DhW3vVpwaeO04NqilgN2dKWovps+seYU64P+vCM7Mdxk1/ZXifshfeNE707kkTMnDd7qkptdMJ4v
+          SGWbAzAp0+axf4sPNjhkvpR0G+ah42EV4boCNdKDxkeKFlHdKz1AHxGvfd9lVhdLJYjZ86EWPhef
+          MOlMRm75t8ba09HY3cVb9/ZjjVfUufMNP3rqyyUAnbmbHMz2NO1Bvo2YfCR+XHiDLLH0mrRE12l4
+          k8i/5TBs9JjgQBD5XrKwSsNR0k5+jzSep5y9yGEUmY7N5Chta3St5WaLa/Yt0ibKi3VRh+R0asG/
+          fi+OqdZCv8SyEplaF/FpOB71No758R6XYIeqYNnd40Ow+RUmKlHUCoAu0Gums/adOmDMmCFtNXif
+          BnnJ3cY4J2FW6otdLbHSenWk2/w3S3G4w1XqrSa0EYzc9QTQ+jLGRsmlw/RzaZEwhr4bkt+4JVo+
+          WJUMiSAWj4ynXxkmi85yzAqI10zuDKTRv2FTNKqI6c0Wvg2T3FoO5hyOKm+n6KWZABxqVHGsz8sO
+          ly7GF1rHKHP82DhdFQ1w/PE30rqOgurljl43JUQ8RLnkZLgO66HAGRvHt3tROGwvyIqr2kzG2a0n
+          X+7PQKTr+aLAE4jI1HfG9dMHg8vfJHIK61iGSd1bFEiHXM+7L53+FWXt+fNXcfO47ej5VfR2NNBx
+          liqbo9P/mf3788bBH924Znw7M4dubEZUBM/ePKZyP/MofjrVErQhHm3EPbyaTn12QB/TAXW/QwET
+          TpZVFeaFHd34mXMhQG/AVDQ9XHWtnHvnECUaB7T022+1u8ewo362m47iPELpNaxKjFZuMdnGRlsT
+          NMErYupBHbFuoMts9T12O+QDqX/s/mLtLvMtc07uiX9FQduK4PkKpDZIUrz/NnwpaSmhiRZt9xs8
+          kzQlbxCsR3irUh9+mUU4OIfmjPN522KP4U6WZwtKYEye693CKxiQh9Zs8mNCH9iqVmy4KJj4unrY
+          /jjODAn/rov8kP0cwyGTob9/SBdnGiTRUYv4CkQPqetUIGDF6onMBtEdtzFcw9pXx02bPYiUwbvt
+          eWxv6ND39CZnTIpt9Lahhfgp6PGygzXx1VWmqdYcEHmzr4ZVsx59zn5UVpmSTZrRAPSRRyLB+pJ4
+          ex5IXck4h8n4hgaTJvazC72fcwOfrvN/HI6Z9zUYyKiFEQYBT0BiW2ot29UhqxUfsfUxsqIiGKVI
+          VjFSMC0GCSqGSIb3DQEJFDEgHh4AYQBuAGQAcgBvAGkAZABkAGUAYgB1AGcAawBlAHkwIQYJKoZI
+          hvcNAQkVMRQEElRpbWUgMTc5NzcyOTA4NTgwNjCCBDEGCSqGSIb3DQEHBqCCBCIwggQeAgEAMIIE
+          FwYJKoZIhvcNAQcBMGYGCSqGSIb3DQEFDTBZMDgGCSqGSIb3DQEFDDArBBTNmNMvna9VvKe0FF1i
+          P3TmM9HaHgICJxACASAwDAYIKoZIhvcNAgkFADAdBglghkgBZQMEASoEEKByiUaJLMj3tCKciF29
+          0MWAggOgRQXlr1vcRIjJ+0P+ACMvVJ/x/VZ4dNNSE1ERbPyH7lvQdChbVOK459bOshFekuOyxhT9
+          RMUU8Bp8wehyR67Hqaj8AAAaX4v0VbS9YTIbgkVojSrAcSBha653Je0zS/8CUTlr6GTRDxwo3jNv
+          nAnlo3tsP1EdjkVXh+jhXtg6DAUK579nxLheWY5lpEJXic0mw04Iw7SVo4m0uOpgbFtQX8rgHw7s
+          RNfkxbSSOqRlkNG6lPwSjrxT6sXUzV1L1LXuHS7xVVqddiXqPlpS5JNfPjDjUoADqeNMAb4SxTWk
+          6zQEutAOgYkdWjJMZqNmDtRn/ML+shy6xYN1VWQd38qNG6bw7YdibLYLcnMjV1VXVFRvFIJ5gfkN
+          fRfrrFng5xEyXyEMGM73g5dBDh27VMwiV7p7+/FosZKEBskQdW55qQJf5pR9zlkr0L+z/BF0d/Dh
+          1ssgUx0KkWO0GjkcCbO7JCL24w7Souzc7Syw3MaEHRWX94avbiZf125MrxZvo1LAxacV35XdbJub
+          rpzYo520NeICOAClf4z7lQjC78jt/mjsgcrXvLBADyoKVX5RDvBnO3K2fvHWmYDiLB3JOqnMUY/R
+          tLuDBHh9Ckm5cBqbR9yBthSRnJ0fuc73iCkDPMbARdIgB7XEsncY9uY5UpqDrFK1Sc1t0YZ9o8Ll
+          5SLQZCmLhDe4EFrhfIIdy19mRqPIdPf5ftxXIaE51eIefmX9PdnUsB5PW/J7riT1C+x5kdrQqh/D
+          Vti8vBiK8g5QQy4ne027saNveCRGjSklBet32DjI9UgdN274/wOu9824zGD9NGr/3G3hS4OoZ1Dh
+          giLaV1BO402ZWvrVA7IVdzXrheCwhN7Z4XH2yqs+dSSY3NE74ERwme1U+ZxvXRGnckHYbcf/DwmE
+          l+CpcsE7NAE35E8U+BADPGZZmrkY4iWRPBL7v8Mk5pnxMqVwGEmwFrN8ElE8iqmifHy7MmL6nbEK
+          AOGUw+p1wMD2abMXiNmcF5JzCrKAGKb5mOZRcDbnvJ5SpuekL48im/GfYurH/EGoAVg7y6r/4BAC
+          ljCABKg/xB3r3hmbntD+wuAgoqtjNr/IoglxLX0C3m6Cvr7Kam7eY3paujwpc2CDao3IGE3Bunvh
+          0NiILgkd9sUDu6N3Ge+1M2UQUepNWvAx1UASdjh0AujXa/dEecjNMYrNNGjX1FwOrOOGgZN9iqw+
+          HzNhM6f3RP+zDHO6Kl2Tgskg4aalujBNMDEwDQYJYIZIAWUDBAIBBQAEIMBC0Pvj+PfE3ntafEqB
+          +4TCZ8GGxL+bn64W3spmPjY2BBS0Y6oWIGuEgITVwlqg+Yp/RgcWbgICJxA=
+          EOF
           mkdir -p app/src/main/res/drawable
           base64 -d > app/src/main/res/drawable/ic_launcher.png <<'EOF'
           iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAkDUlEQVR4nO2deZRc1X3nv79736tX
@@ -200,10 +250,25 @@ jobs:
           EOF
           cat > app/build.gradle <<'EOF'
           plugins { id 'com.android.application' }
+          def run = System.getenv('GITHUB_RUN_NUMBER') ?: '1'
           android {
             namespace 'com.babs.assistant'
             compileSdk 34
-            defaultConfig { applicationId 'com.babs.assistant'; minSdk 24; targetSdk 34; versionCode 1; versionName '1.0' }
+            defaultConfig {
+              applicationId 'com.babs.assistant'
+              minSdk 24
+              targetSdk 34
+              versionCode = Integer.parseInt(run)
+              versionName = '2.' + run
+            }
+            signingConfigs {
+              debug {
+                storeFile file('debug.keystore')
+                storePassword 'android'
+                keyAlias 'androiddebugkey'
+                keyPassword 'android'
+              }
+            }
             compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
           }
           EOF
