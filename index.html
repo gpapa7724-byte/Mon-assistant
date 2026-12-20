@@ -248,7 +248,7 @@ async function ask(prompt,out,btn,cp){
  out.classList.add("show");cp.classList.remove("show");
  if(isOff()){out.textContent="📴 Hors connexion : l’IA a besoin d’internet. Utilise les réponses rapides ou réessaie plus tard.";return}
  if(!sample&&window.claude&&claude.use){try{sample=await claude.use("sample")}catch(e){}}
- if(!sample){out.textContent="L’IA n’est pas disponible dans cette version. Les tâches, l’agenda, les rappels et le réveil fonctionnent normalement.";return}
+ if(!sample){out.textContent="Pour utiliser l’IA, ajoute ta clé gratuite : Accueil, puis Réglages, puis « IA gratuite (Gemini) ».";return}
  btn.disabled=true;out.textContent="…";
  try{
   var r=await sample(prompt,{cache:false,onText:function(o){out.textContent=o.text}});
@@ -776,18 +776,18 @@ var wa=[].slice.call(document.querySelectorAll("a.go")).filter(function(a){retur
 if(wa)wa.onclick=function(e){if(!$("mc").classList.contains("show")){e.preventDefault();wa.textContent="Propose d’abord une réponse";return}wa.textContent="Envoyer sur WhatsApp";wa.href="https://wa.me/"+waTo+"?text="+encodeURIComponent($("mout").textContent)};
 /* Accueil simplifié + code de liaison */
 var code;try{code=localStorage.getItem("wacode")}catch(e){}
-function show(){$("xcode").textContent=code.slice(0,3)+" "+code.slice(3)}
-function gen(){var a=new Uint32Array(1);crypto.getRandomValues(a);code=String(a[0]%1e6);while(code.length<6)code="0"+code;try{localStorage.setItem("wacode",code)}catch(e){}show()}
+function show(){$("xcode").textContent=code.slice(0,4)+" "+code.slice(4)}
+function gen(){var a=new Uint32Array(1);crypto.getRandomValues(a);code=String(a[0]%1e8);while(code.length<8)code="0"+code;try{localStorage.setItem("wacode",code)}catch(e){}show()}
 var k=[].slice.call(j.children),ajout=k[1],rech=k[2],plan=k[3],sav=k[4];
 var g=mk("div","","card");
 g.innerHTML='<div class="sec">👋 Comment ça marche</div><p class="hint">1. Écris ce que tu dois faire dans « Ajout rapide » (ex. : appeler un client demain à 18h).<br>2. À l’heure, l’assistant sonne et lit la tâche.<br>3. Tes messages WhatsApp arrivent dans l’onglet Messages.</p>';
 rech.querySelector("label").textContent="📋 À faire maintenant (tape un mot pour chercher)";
 var wc=mk("div","","card");
-wc.innerHTML='<div class="sec">💬 Relier WhatsApp</div><p class="hint">Ton code de liaison à 6 chiffres. Ton application doit l’envoyer avec chaque message WhatsApp, sinon le message est refusé.</p><div id="xcode" style="font-size:2.2rem;font-weight:700;letter-spacing:.15em;text-align:center"></div><button class="go" id="xcc">Copier le code</button><button class="go alt" id="xnc">Nouveau code</button><p class="hint" id="xlast">Aucun message reçu pour l’instant.</p><details><summary>Détails pour l’application</summary><p class="hint">Ce code est la clé entre ton application et l’assistant. Ce n’est pas le code de WhatsApp lui-même. Lien à ouvrir : …?code=123456&amp;from=Nom&amp;text=Message (le texte doit être encodé pour une adresse web).</p></details>';
+wc.innerHTML='<div class="sec">💬 Relier WhatsApp</div><p class="hint">Ton code de liaison à 8 chiffres. Ton application doit l’envoyer avec chaque message WhatsApp, sinon le message est refusé.</p><div id="xcode" style="font-size:2.2rem;font-weight:700;letter-spacing:.15em;text-align:center"></div><button class="go" id="xcc">Copier le code</button><button class="go alt" id="xnc">Nouveau code</button><p class="hint" id="xlast">Aucun message reçu pour l’instant.</p><details><summary>Détails pour l’application</summary><p class="hint">Ce code est la clé entre ton application et l’assistant. Ce n’est pas le code de WhatsApp : ne le tape pas dans WhatsApp. Lien à ouvrir : …?code=12345678&amp;from=Nom&amp;text=Message (le texte doit être encodé pour une adresse web).</p></details>';
 var dt=document.createElement("details");dt.className="card";dt.appendChild(mk("summary","⚙️ Réglages : autorisations, plan de journée, sauvegarde"));
 [c,plan,sav].forEach(function(x){x.className="";x.style.marginTop="12px";dt.appendChild(x)});
 [g,ajout,rech,wc,dt].forEach(function(x){j.appendChild(x)});
-if(!/^\d{6}$/.test(code||""))gen();else show();
+if(!/^\d{8}$/.test(code||""))gen();else show();
 if(window.Android){var nb=mk("button","🔔 Autoriser la lecture des notifications WhatsApp","go");nb.onclick=function(){Android.openNotifSettings()};wc.insertBefore(nb,$("xcc"))}
 $("xnc").onclick=gen;
 $("xcc").onclick=async function(){try{await navigator.clipboard.writeText(code);$("xlast").textContent="Code copié."}catch(e){$("xlast").textContent="Copie impossible : recopie le code à la main."}};
@@ -811,5 +811,32 @@ rd();draw();
 })();
 </script>
 <script>if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(function(){})</script>
+<script>(function(){var h=document.querySelector("#hero h1");if(h)h.insertAdjacentHTML("afterbegin",'<svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true" style="vertical-align:-8px;margin-right:8px"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#9333ea"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#lg)"/><line x1="32" y1="13.5" x2="32" y2="18" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="32" cy="11" r="2.8" fill="#fbbf24"/><rect x="13.5" y="26" width="5" height="10" rx="2.5" fill="#c7d2fe"/><rect x="45.5" y="26" width="5" height="10" rx="2.5" fill="#c7d2fe"/><rect x="28" y="44" width="8" height="4" fill="#c7d2fe"/><rect x="20" y="47" width="24" height="7" rx="3.5" fill="#e0e7ff"/><rect x="17" y="18" width="30" height="26" rx="8" fill="#fff"/><rect x="21" y="22.5" width="22" height="14" rx="5" fill="#312e81"/><circle cx="28" cy="28.5" r="2.8" fill="#22d3ee"/><circle cx="36" cy="28.5" r="2.8" fill="#22d3ee"/><path d="M28.5 33q3.5 2.6 7 0" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round"/></svg>')})();</script>
+<script>(function(){
+var $=function(i){return document.getElementById(i)};
+["pointerdown","touchstart","keydown"].forEach(function(e){document.addEventListener(e,function(){try{rvCtx()}catch(x){}},{passive:true})});
+document.addEventListener("visibilitychange",function(){if(!document.hidden)try{rvCtx()}catch(x){}});
+if(!(window.claude&&claude.use)){
+ var K="aikey",M="aimodel",g=function(k){try{return localStorage.getItem(k)||""}catch(e){return""}};
+ var shim=function(){sample=async function(p){var m=g(M)||"gemini-flash-latest";
+  var r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+m+":generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":g(K)},body:JSON.stringify({contents:[{parts:[{text:p}]}]})});
+  if(!r.ok){var t=await r.text();throw{code:"http_"+r.status,text:t.slice(0,200)}}
+  var j=await r.json(),c=(j.candidates||[])[0]||{};
+  return{text:((c.content&&c.content.parts)||[]).map(function(x){return x.text||""}).join("")||"Réponse vide.",truncated:c.finishReason==="MAX_TOKENS"}}};
+ if(g(K))shim();
+ var d=document.querySelector("#jour details.card");
+ if(d){var c=document.createElement("div");c.style.marginTop="12px";
+  c.innerHTML='<div class="sec">🤖 IA gratuite (Gemini)</div><p class="hint">1. Ouvre aistudio.google.com et connecte-toi. 2. Touche « Get API key » et crée une clé. 3. Colle-la ici.</p><label for="xk">Clé</label><input id="xk" type="password" autocomplete="off"><label for="xmo">Modèle</label><input id="xmo"><button class="go" id="xks">Enregistrer</button><p id="xkm" role="status"></p>';
+  d.appendChild(c);$("xk").value=g(K);$("xmo").value=g(M)||"gemini-flash-latest";
+  $("xks").onclick=function(){try{localStorage.setItem(K,$("xk").value.trim());localStorage.setItem(M,$("xmo").value.trim())}catch(e){}
+   if($("xk").value.trim()){shim();$("xkm").textContent="IA activée. Essaie un résumé dans l’onglet Cours."}else{sample=null;$("xkm").textContent="Clé supprimée."}}}
+}
+if(window.Android&&Android.sync){var last="";
+ var s=function(){var l=[];
+  tasks.forEach(function(t,i){if(t.r&&!t.d&&!t.rf)l.push({id:(t.id||i+1)%2e9,at:new Date(t.r).getTime(),t:t.t})});
+  ev.forEach(function(e){if(e.h&&!e.d&&!e.rf)l.push({id:(e.id+7)%2e9,at:new Date(e.dt).getTime(),t:e.t})});
+  var j=JSON.stringify(l);if(j!==last){last=j;try{Android.sync(j)}catch(x){}}};
+ setInterval(s,4000);s()}
+})();</script>
 </body>
 </html>
